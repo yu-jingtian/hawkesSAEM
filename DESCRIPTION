@@ -1,0 +1,18 @@
+Package: hawkesSAEM
+Type: Package
+Title: Stochastic Approximation EM for Hawkes Processes with Missing Data
+Version: 0.1.0
+Authors@R: person("Jingtian", "Yu", role = c("aut", "cre"), email = "your_email@domain.com")
+Description: SAEM algorithms for Hawkes processes with missing or partially observed event data, including sequential and uniform imputation proposals and Rcpp-backed likelihood and optimization utilities.
+License: MIT + file LICENSE
+Encoding: UTF-8
+LazyData: true
+Imports:
+    hawkes,
+    RcppParallel,
+    Rcpp
+LinkingTo:
+    Rcpp,
+    RcppParallel
+SystemRequirements: C++17
+RoxygenNote: 7.3.2
