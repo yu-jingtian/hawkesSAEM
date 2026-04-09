@@ -19,6 +19,7 @@ HawkesEM_unif(
   maxit = 50L,
   delta = 0.01,
   seed = 123L,
+  n_threads = NULL,
   bank_size = 10L,
   gamma_burnin = 3L,
   gamma_alpha = 2/3,
@@ -56,6 +57,9 @@ when \code{N_base = NULL}.}
 \item{delta}{Sequential proposal tuning parameter.}
 
 \item{seed}{Integer RNG seed.}
+
+\item{n_threads}{Optional positive integer. If supplied, sets the number of
+RcppParallel worker threads used by the internal C++ parallel code for this call.}
 
 \item{bank_size}{Number of recent Monte Carlo batches retained in the sample bank.}
 

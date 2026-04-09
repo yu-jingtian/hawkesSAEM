@@ -20,6 +20,7 @@ run_saem(
   maxit = 20L,
   delta = 0.01,
   seed = 1L,
+  n_threads = NULL,
   bank_size = 10L,
   gamma_burnin = 3L,
   gamma_alpha = 2/3,
@@ -47,6 +48,9 @@ run_saem(
 the missing entries are filled from \code{hawkesMLE(t_obs, horizon)}.}
 
 \item{epsilon, N_base, maxit, delta, seed, verbose}{Passed to the underlying SAEM routine.}
+
+\item{n_threads}{Optional positive integer. If supplied, sets the number of
+RcppParallel worker threads used by the internal C++ parallel code for this fit.}
 
 \item{bank_size, gamma_burnin, gamma_alpha, gamma_c, mcse_tol, enable_N_bump, N_max, N_mult, }{bump_streak,enable_convergence,conv_streak Additional controls passed to the SAEM wrappers.}
 }

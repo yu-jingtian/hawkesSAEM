@@ -99,6 +99,8 @@ fit_mle_obs_comp <- function(t_obs, horizon, t_comp = NULL, ...) {
 #' @param mu_ini,alpha_ini,beta_ini Optional initial values. If any are \code{NULL},
 #'   the missing entries are filled from \code{hawkesMLE(t_obs, horizon)}.
 #' @param epsilon,N_base,maxit,delta,seed,verbose Passed to the underlying SAEM routine.
+#' @param n_threads Optional positive integer. If supplied, sets the number of
+#'   RcppParallel worker threads used by the internal C++ parallel code for this fit.
 #' @param bank_size,gamma_burnin,gamma_alpha,gamma_c,mcse_tol,enable_N_bump,N_max,N_mult,
 #'   bump_streak,enable_convergence,conv_streak Additional controls passed to the SAEM wrappers.
 #'
@@ -122,6 +124,7 @@ run_saem <- function(t_obs, horizon, p_miss,
                      maxit = 20L,
                      delta = 1e-2,
                      seed = 1L,
+                     n_threads = NULL,
                      bank_size = 10L,
                      gamma_burnin = 3L,
                      gamma_alpha = 2/3,
@@ -153,6 +156,7 @@ run_saem <- function(t_obs, horizon, p_miss,
       epsilon = epsilon, N_base = N_base, N0 = N0,
       N_pmiss_coeff = N_pmiss_coeff, N_eta_coeff = N_eta_coeff,
       maxit = maxit, delta = delta, seed = seed,
+      n_threads = n_threads,
       bank_size = bank_size,
       gamma_burnin = gamma_burnin,
       gamma_alpha = gamma_alpha,
@@ -173,6 +177,7 @@ run_saem <- function(t_obs, horizon, p_miss,
       epsilon = epsilon, N_base = N_base, N0 = N0,
       N_pmiss_coeff = N_pmiss_coeff, N_eta_coeff = N_eta_coeff,
       maxit = maxit, delta = delta, seed = seed,
+      n_threads = n_threads,
       bank_size = bank_size,
       gamma_burnin = gamma_burnin,
       gamma_alpha = gamma_alpha,

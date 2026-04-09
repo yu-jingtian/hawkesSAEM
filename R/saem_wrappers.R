@@ -141,6 +141,23 @@
 }
 
 
+
+.hawkes_set_num_threads <- function(n_threads = NULL) {
+  if (is.null(n_threads)) {
+    return(invisible(NULL))
+  }
+  if (!is.numeric(n_threads) || length(n_threads) != 1L || !is.finite(n_threads)) {
+    stop("n_threads must be NULL or one positive integer.")
+  }
+  n_threads <- as.integer(n_threads)
+  if (n_threads < 1L) {
+    stop("n_threads must be at least 1.")
+  }
+  RcppParallel::setThreadOptions(numThreads = n_threads)
+  invisible(n_threads)
+}
+
+
 .hawkes_default_N_base <- function(p_miss, alpha_hat, beta_hat,
                                    N0 = 100L, c1 = 1, c2 = 1,
                                    eta_cap = 0.95) {
@@ -499,6 +516,8 @@
 #' @param maxit Maximum number of iterations.
 #' @param delta Sequential proposal tuning parameter.
 #' @param seed Integer RNG seed.
+#' @param n_threads Optional positive integer. If supplied, sets the number of
+#'   RcppParallel worker threads used by the internal C++ parallel code for this call.
 #' @param bank_size Number of recent Monte Carlo batches retained in the sample bank.
 #' @param gamma_burnin Number of initial iterations using \eqn{\gamma_k = 1}.
 #' @param gamma_alpha Power-law decay exponent after burn-in.
@@ -526,6 +545,7 @@ HawkesEM <- function(t_obs, horizon, p_miss,
                      maxit = 50L,
                      delta = 1e-2,
                      seed = 123L,
+                     n_threads = NULL,
                      bank_size = 10L,
                      gamma_burnin = 3L,
                      gamma_alpha = 2 / 3,
@@ -538,6 +558,7 @@ HawkesEM <- function(t_obs, horizon, p_miss,
                      enable_convergence = TRUE,
                      conv_streak = 3L,
                      verbose = TRUE) {
+  .hawkes_set_num_threads(n_threads)
   .hawkes_em_core(
     t_obs = t_obs, horizon = horizon, p_miss = p_miss,
     mu_ini = mu_ini, alpha_ini = alpha_ini, beta_ini = beta_ini,
@@ -582,6 +603,7 @@ HawkesEM_unif <- function(t_obs, horizon, p_miss,
                           maxit = 50L,
                           delta = 1e-2,
                           seed = 123L,
+                          n_threads = NULL,
                           bank_size = 10L,
                           gamma_burnin = 3L,
                           gamma_alpha = 2 / 3,
@@ -594,6 +616,7 @@ HawkesEM_unif <- function(t_obs, horizon, p_miss,
                           enable_convergence = TRUE,
                           conv_streak = 3L,
                           verbose = TRUE) {
+  .hawkes_set_num_threads(n_threads)
   .hawkes_em_core(
     t_obs = t_obs, horizon = horizon, p_miss = p_miss,
     mu_ini = mu_ini, alpha_ini = alpha_ini, beta_ini = beta_ini,
